@@ -1,0 +1,276 @@
+<html>
+
+<head>
+  <link rel="stylesheet" href="css/all.min.css">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Days+One&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Exo:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+ 
+
+  <nav class="navbar navbar-expand-lg bg-body-tertiary  ">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <i class="fa-solid fa-address-book me-3"></i>
+        <span class="content">
+          <h3> Contact<span class="title">Hub </span> </h3>
+          <h4>Smart Contact Manager</h4>
+        </span>
+
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 d-flex align-items-center">
+          <li class="nav-item me-3">
+            <button class="btn add-button"> <i class="fa-solid fa-plus"></i>
+              Add Contant</button>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#"><i class="fa-solid fa-bell"></i></a>
+          </li>
+          <li class="nav-item ms-3">
+            <a class="nav-link" href="#"><i class="fa-solid fa-gear"></i></a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#"><img src="images/avatar-4 (2).jpg" class="profile"></a>
+          </li>
+
+        </ul>
+
+      </div>
+    </div>
+  </nav>
+
+
+  <div class="d-none" id="layer">
+    <div class="layer d-flex justify-content-center py-5 ">
+      <div class=" form rounded-3 ">
+        <div class="d-flex justify-content-between closediv ">
+          <h4>Add New Card</h4>
+          <i class="fa-solid fa-xmark" id="close"></i>
+        </div>
+
+        <div class=" d-flex justify-content-center mt-5  p-3">
+          <div class="position-relative mb-5 d-flex justify-content-center">
+            <span class="user">
+              <i class="fa-user fa-solid  "></i>
+              <h4></h4>
+
+            </span>
+
+            <label for="files" class="btn btn-change"> <i class="fa-solid fa-camera me-2"></i>Change Photo</label>
+
+            <input id=" files" class="change-file" type="file" multiple placeholder="Change Photo">
+
+          </div>
+        </div>
+
+        <div class="p-3">
+          <label for="fullName" class="name">Full Name <span> *</span></label>
+          <input id="fullName" class="form-control mb-3" type="text" name="fullName" placeholder="Enter Full Name">
+
+
+          <label for="phone">Phone Number <span>*</span> </label>
+          <input id="phone" class="form-control mb-3" type="number" name="number" placeholder="  e.g , 01012345678">
+
+          <label for="email">Email Address <span>*</span> </label>
+          <input id="email" class="form-control mb-3" type="email" name="email" placeholder="name@exampel.com">
+
+
+          <label for="address"> Address </label>
+          <input id="address" class="form-control mb-3" type="text" name="address" placeholder="Enter Address ">
+
+
+
+          <label for="note"> Add Notes about this contact </label>
+          <input id="note" class="form-control mb-3 p-3" type="text" name="note" placeholder="Enter Address ">
+
+
+
+          <input id="favourite" class=" mb-3  " type="checkbox" name="category" value="favourite">
+          <label for="favourite"> favourite </label>
+
+
+
+          <input id="Emergency" class="mb-3 ms-3 " type="checkbox" name="category" value="emergency">
+          <label for="Emergency"> Emergengy </label>
+        </div>
+
+        <div class="d-flex">
+
+
+          <button id="cancel" class="btn cancel ">
+            cancel
+          </button>
+
+
+          <button class="add-content btn btn-danger" onclick="add()">
+            Save contact
+          </button>
+        </div>
+
+
+
+
+
+
+
+
+      </div>
+    </div>
+  </div>
+
+  
+ 
+  <main class="spaces  ">
+
+
+    <div class="container">
+ 
+      <div class="row  divs">
+
+
+        <div class="col-4 d ">
+          <div class="d-flex div1  ">
+            <span class="users"><i class="fa-solid fa-users me-3"></i></span>
+            <div class="div-content ">
+              <h4 class="total m-0">TOTAL</h4>
+              <h5 id="number-total" class="resurlt">0</h5>
+            </div>
+
+          </div>
+        </div>
+
+
+        <div class="col-4 c ">
+          <div class="d-flex div1 ">
+            <span class="users"><i class="fa-solid fa-star me-3"></i></span>
+            <div class="div-content  ">
+              <h4 class="total m-0">Favorites</h4>
+              <h5 id="number-favourite" class="resurlt">0</h5>
+            </div>
+
+          </div>
+        </div>
+        <div class="col-4 h">
+          <div class="d-flex  div1 ">
+            <span class="users"><i class="fa-solid fa-heart-pulse me-3"></i></span>
+            <div class="div-content  ">
+              <h4 class="total m-0">Emergency</h4>
+              <h5 id="number-emergency" class="resurlt">0</h5>
+            </div>
+
+          </div>
+        </div>
+
+
+
+      </div>
+ 
+
+
+
+      <section class="pt-5 ">
+        <div class="row    justify-content-between big-card">
+          <div class="col-8   ">
+            <div class="div2 ">
+              <h3>All Contacts</h3>
+              <p>Manage and organize your 4 contacts</p>
+               <input class="form-control  search"  placeholder=" 🔍︎search By name or phone or email">
+            </div>
+            <div class="row  py-5 cards ">
+
+
+             
+
+
+            </div>
+              <div class="first-div d-none w-75 d-flex justify-content-center">
+                <div>
+                  <i class="fa-solid fa-address-book me-3 d-flex justify-content-center fa-2x w-100"></i>
+                  <span class="content">
+                    <h3> Contact<span class="title">Hub </span> </h3>
+                    <h4>Smart Contact Manager</h4>
+                  </span>
+                </div>
+
+              </div>
+          </div>
+
+
+          <div class="col-4    ">
+
+            <div class="mt-3  favourite  mb-3">
+
+              <div class="right-div d-flex">
+                <span class="right-span-star">
+                  <i class="fa-solid fa-star"></i>
+                </span>
+                <span class="content-right-div ms-3">
+                  <h4>Favorites</h4>
+                  <h5>Quick access to starred contacts</h5>
+                </span>
+
+              </div>
+              <h4 class=" content-star">No favorites yet</h4>
+
+
+
+              <div class="star-div ">
+
+              </div>
+
+            </div>
+
+            <div class=" emergency mt-5 ">
+              <div class=" right-div d-flex red-color">
+                <span class="right-span-star hearts">
+                  <i class="fa-solid fa-heart-pulse"></i>
+                </span>
+                <span class="content-right-div ms-3">
+                  <h4>Emergency</h4>
+                  <h5>Quick access to starred contacts</h5>
+                </span>
+
+              </div>
+              <h4 class=" emergency-star">No emergency yet</h4>
+
+              <div class="heart-div">
+
+              </div>
+
+
+            </div>
+          </div>
+
+
+
+
+        </div>
+
+      </section>
+
+
+
+    </div>
+  </main>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
